@@ -1,0 +1,27 @@
+{
+  "name": "blockchain",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/RixLux/BLockchain#readme",
+  "bugs": {
+    "url": "https://github.com/RixLux/BLockchain/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RixLux/BLockchain.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon --watch src -e js src/api.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "express": "^5.2.1",
+    "nodemon": "^3.1.14",
+    "sha256": "^0.2.0"
+  }
+}
