@@ -143,7 +143,7 @@ vite.config.ts.timestamp-*
 .vite/
 
 # Personal stuff and script
-
+*.pdf
 *.sh
 github.url
 github.desktop

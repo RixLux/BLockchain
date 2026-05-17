@@ -52,3 +52,5 @@ extra_css:
 nav:
   - Home: index.md
   - Praktikum Blockchain: Praktikum-Blockchain.md
+  - Praktikum Blockchainv2: Praktikum-Blockchainv2.md
+  - Update Progress: update-progress.md

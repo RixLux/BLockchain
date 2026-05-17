@@ -1,4 +1,6 @@
 const sha256 = require('sha256');
+const nodeUrl = process.argv[3];
+const { v4: uuidv4 } = require('uuid');
 
 class Block {
     constructor(index, timestamp, nonce, prevBlockHash, hash, transactions) {
@@ -15,6 +17,10 @@ class Blockchain {
     constructor() {
         this.chain = [];
         this.pendingTransactions = [];
+
+        this.nodeUrl = nodeUrl;
+        this.networkNodes = [];
+
         // Membuat Genesis Block
         this.createNewBlock(100, '0', 'Genesis block');
     }
@@ -23,10 +29,10 @@ class Blockchain {
         const newBlock = new Block(
             this.chain.length + 1,
             Date.now(),
-                                   nonce,
-                                   prevBlockHash,
-                                   hash,
-                                   this.pendingTransactions
+            nonce,
+            prevBlockHash,
+            hash,
+            this.pendingTransactions
         );
         this.pendingTransactions = [];
         this.chain.push(newBlock);
@@ -37,19 +43,21 @@ class Blockchain {
         return this.chain[this.chain.length - 1];
     }
 
-    // Metode untuk membuat transaksi baru (Penting!)
+    // Metode untuk membuat objek transaksi baru
     makeNewTransaction(amount, sender, recipient) {
         const transaction = {
             amount: amount,
             sender: sender,
-            recipient: recipient
+            recipient: recipient,
+            id: uuidv4().split('-').join('')
         };
 
+        return transaction;
+    }
+
+    // Metode untuk memasukkan transaksi ke daftar pending
+    addTransactionToPendingTransactions(transaction) {
         this.pendingTransactions.push(transaction);
-
-        console.log(`>>> Transaction: ${amount} from ${sender} to ${recipient}`);
-
-        // Mengembalikan index blok di mana transaksi ini akan ditambahkan
         return this.getLatestBlock().index + 1;
     }
 

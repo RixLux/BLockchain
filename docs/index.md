@@ -1,17 +1,9 @@
-# Welcome to MkDocs
+# Praktikum Blockchain
 
-For full documentation visit [mkdocs.org](https://www.mkdocs.org).
+## Daftar Isi
 
-## Commands
+- [Praktikum Blockchain](Praktikum-Blockchain.md)
+- [Praktikum Blockchain-v2](Praktikum-Blockchainv2.md)
+- [update-progress](update-progress.md)
+- [Referensi Praktikum Blockchain](https://github.com/RixLux/BLockchain/releases/download/v0.1.0/Praktikum-Blockchain.pdf)
 
-* `mkdocs new [dir-name]` - Create a new project.
-* `mkdocs serve` - Start the live-reloading docs server.
-* `mkdocs build` - Build the documentation site.
-* `mkdocs -h` - Print help message and exit.
-
-## Project layout
-
-    mkdocs.yml    # The configuration file.
-    docs/
-        index.md  # The documentation homepage.
-        ...       # Other markdown pages, images and other files.

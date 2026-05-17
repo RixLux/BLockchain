@@ -1,4 +1,6 @@
-# Praktikum Blockchain: Implementasi dengan JavaScript (Edisi Linux)
+# Praktikum Blockchain: Implementasi dengan JavaScript (Edisi Linux up to 2.4)
+
+Klik link berikut untuk melihat sumber asli [Referensi Praktikum Blockchain](https://github.com/RixLux/BLockchain/releases/download/v0.1.0/Praktikum-Blockchain.pdf)
 
 Dokumen ini berisi panduan langkah-demi-langkah untuk membangun blockchain sederhana menggunakan Node.js di sistem operasi Linux.
 
@@ -14,6 +16,11 @@ Di Linux, sangat disarankan menggunakan **NVM (Node Version Manager)** untuk men
    ```bash
    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
    ```
+   **OR** for the latest version
+   ```bash
+   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
+   ```
+   
 3. Instal Node.js versi LTS:
    ```bash
    nvm install --lts
@@ -43,6 +50,8 @@ Untuk pengguna Linux, Anda bisa menginstal VS Code via snap atau paket manager:
 ```bash
 sudo snap install --classic code
 ```
+
+> **OR** you can just use your favorite IDE.
 
 ## 2. Struktur Data Blockchain
 
