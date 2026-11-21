@@ -1,0 +1,263 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Blockchain",
+    "version": "0.0.1",
+    "description": ""
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Server Utama (start)"
+    },
+    {
+      "url": "http://localhost:3001",
+      "description": "Server Node 1"
+    },
+    {
+      "url": "http://localhost:3002",
+      "description": "Server Node 2"
+    },
+    {
+      "url": "http://localhost:3003",
+      "description": "Server Node 3"
+    },
+    {
+      "url": "http://localhost:3004",
+      "description": "Server Node 4"
+    },
+    {
+      "url": "http://localhost:3005",
+      "description": "Server Node 5"
+    }
+  ],
+  "paths": {
+    "/blockchain": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/transaction": {
+      "post": {
+        "summary": "Add a local transaction",
+        "description": "",
+        "parameters": [
+          {
+            "name": "obj",
+            "in": "body",
+            "description": "Transaction details",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "number",
+                  "example": 10
+                },
+                "sender": {
+                  "type": "string",
+                  "example": "ADDRESS_SENDER"
+                },
+                "recipient": {
+                  "type": "string",
+                  "example": "ADDRESS_RECIPIENT"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/transaction/broadcast": {
+      "post": {
+        "summary": "Broadcast a new transaction",
+        "description": "",
+        "parameters": [
+          {
+            "name": "obj",
+            "in": "body",
+            "description": "Transaction details to be broadcasted",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "number",
+                  "example": 50
+                },
+                "sender": {
+                  "type": "string",
+                  "example": "SENDER_WALLET_ADDR"
+                },
+                "recipient": {
+                  "type": "string",
+                  "example": "RECIPIENT_WALLET_ADDR"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "example": "any"
+                  },
+                  "sender": {
+                    "example": "any"
+                  },
+                  "recipient": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mine": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/add-block": {
+      "post": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "newBlock": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/register-and-broadcast-node": {
+      "post": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "obj",
+            "in": "body",
+            "description": "URL of the new node to be registered.",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "nodeUrl": {
+                  "type": "string",
+                  "example": "http://localhost:3001"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nodeUrl": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/register-node": {
+      "post": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nodeUrl": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/register-bulk-nodes": {
+      "post": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "networkNodes": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "http": []
+    }
+  ]
+}

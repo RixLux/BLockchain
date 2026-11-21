@@ -1,0 +1,72 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=3cm]{geometry} % Mengatur margin normal 3cm
+\usepackage{setspace}
+\setstretch{1.5} % Mengatur spasi 1.5
+\usepackage{times} % Menggunakan font Times New Roman
+\usepackage{amsmath}
+
+\title{\large\bf CRITICAL ARTICLE REVIEW \\ \MakeUppercase{Blockchain technology and application: an overview}}
+\author{\textbf{Gemini CLI Agent Reviewer} \\ NIM: 20260527}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Identitas Artikel}
+
+\begin{flushleft}
+\textbf{Judul Artikel:} Blockchain technology and application: an overview \\
+\textbf{Penulis:} Shi Dong, Khushnood Abbas, Meixi Li, and Joarder Kamruzzaman \\
+\textbf{Jurnal/Penerbit:} PeerJ Computer Science \\
+\textbf{Spesifikasi Publikasi:} 2023, Volume 9, e1705, Halaman 1--50 \\
+\textbf{DOI/URL:} https://doi.org/10.7717/peerj-cs.1705
+\end{flushleft}
+
+\section{Pendahuluan dan Ringkasan Konten (Summary)}
+
+Artikel berjudul ``Blockchain technology and application: an overview'' oleh Dong et al. [1] menyajikan tinjauan komprehensif mengenai fundamental teknologi blockchain, mekanisme kerjanya, serta spektrum aplikasinya yang luas di berbagai sektor. Tujuan utama penelitian ini adalah untuk memetakan taksonomi blockchain secara sistematis dan mengidentifikasi tantangan keamanan serta hambatan riset di masa depan. Penulis berangkat dari urgensi evolusi teknologi desentralisasi yang dipicu oleh keterbatasan institusi finansial tradisional dalam hal transparansi dan keamanan.
+
+Metodologi yang digunakan adalah \textit{systematic literature review} yang terdiri dari fase perencanaan, pengumpulan data melalui \textit{Google Scholar} dan \textit{Web of Science}, serta peninjauan data yang mencakup literatur akademik maupun laporan teknis industri. Temuan utama artikel ini mencakup dekonstruksi struktur blok (seperti \textit{Merkle tree} dan \textit{timestamping}), klasifikasi tipe blockchain (publik, privat, dan konsorsium), serta analisis mendalam terhadap berbagai mekanisme konsensus seperti \textit{Proof of Work} (PoW) dan \textit{Proof of Stake} (PoS). Selain itu, artikel ini memaparkan relevansi blockchain dalam domain IoT, energi, kesehatan, dan pemerintahan sebagai solusi atas masalah kepercayaan (\textit{trust}) dan \textit{single point of failure}.
+
+\section{Analisis Kritis dan Evaluasi (Critical Review)}
+
+Bagian ini mengevaluasi rigiditas ilmiah artikel utama dengan menggunakan pendekatan sintesis komparatif terhadap literatur terkini di bidang interoperabilitas dan mekanisme konsensus.
+
+\subsection{Kekuatan Argumen}
+
+Kekuatan utama artikel Dong et al. [1] terletak pada keluasan cakupan taksonominya. Artikel ini berhasil menyajikan kerangka kerja yang koheren bagi pembaca untuk memahami bagaimana elemen-elemen kriptografis (seperti algoritma \textit{Elliptic Curve}) berinteraksi dengan struktur data untuk menciptakan \textit{distributed ledger} yang \textit{tamper-proof}. Validitas data yang disajikan didukung oleh rujukan silang yang ekstensif terhadap protokol-protokol \textit{legacy} seperti Bitcoin dan Ethereum, memberikan fondasi yang kuat bagi pemetaan aplikasi praktis di sektor-sektor non-finansial.
+
+\subsection{Keterbatasan dan Gap Analisis}
+
+Meskipun memberikan gambaran makro yang sangat baik, artikel utama memiliki keterbatasan signifikan dalam analisis teknis yang mendalam:
+
+\begin{enumerate}
+    \item \textbf{Analisis Interoperabilitas:} Dong et al. [1] mengidentifikasi interoperabilitas sebagai batasan teknis, namun pembahasannya masih bersifat superfisial. Jika dikonfrontasi dengan temuan Yuan et al. [2] dalam \textit{Technologies of blockchain interoperability: A survey}, artikel utama melewatkan kompleksitas \textit{cross-chain validation} dan kriteria evaluasi kritis seperti \textit{atomicity}. Yuan et al. [2] menekankan bahwa tanpa jaminan \textit{atomicity}, transaksi antar-rantai rentan terhadap kegagalan parsial yang dapat merusak integritas data—suatu aspek yang tidak dieksplorasi secara memadai oleh Dong et al.
+    
+    \item \textbf{Mekanisme Konsensus dan Trilema Blockchain:} Analisis mekanisme konsensus pada artikel utama cenderung bersifat deskriptif. Dengan menggunakan kerangka analisis dari Wang et al. [3] dalam \textit{A Review of Research on Blockchain Consensus Algorithms}, terlihat bahwa Dong et al. kurang mendalami \textit{trade-off} dalam trilema blockchain (keamanan, skalabilitas, dan desentralisasi). Wang et al. [3] memberikan kritik solutif melalui analisis mekanisme konsensus hibrida (seperti gabungan PBFT+PoS) yang bertujuan untuk menyeimbangkan efisiensi energi dengan \textit{throughput} tinggi, sebuah tren mutakhir yang tidak mendapatkan porsi pembahasan yang cukup dalam artikel utama.
+\end{enumerate}
+
+\subsection{Signifikansi Akademis}
+
+Secara makro, Dong et al. [1] memberikan kontribusi penting sebagai peta jalan (\textit{roadmap}) bagi peneliti pemula untuk memahami lanskap teknologi blockchain yang dinamis. Meskipun memiliki celah dalam hal kedalaman teknis pada isu-isu spesifik seperti komunikasi \textit{cross-chain}, artikel ini tetap menjadi referensi otoritatif dalam mengidentifikasi \textit{attack dynamics} (seperti \textit{Sybil attack} dan 51\% \textit{attack}) yang sangat krusial bagi pengembangan sistem keamanan siber berbasis blockchain.
+
+\section{Kesimpulan dan Saran Lanjutan (Conclusion \& Future Work)}
+
+Artikel utama menunjukkan rigiditas ilmiah yang baik dalam hal pemetaan taksonomi dan identifikasi masalah, namun memerlukan pengayaan pada aspek solusi teknis untuk masalah interoperabilitas dan optimalisasi konsensus. Target pembaca yang paling valid untuk artikel ini adalah peneliti tingkat pascasarjana (\textit{postgraduate researchers}) yang memerlukan pemahaman holistik sebelum melakukan spesialisasi.
+
+Berdasarkan \textit{gap} yang ditemukan antara artikel utama dan artikel pendukung, diajukan dua ide penelitian lanjutan:
+\begin{enumerate}
+    \item Pengembangan protokol interoperabilitas yang mengintegrasikan mekanisme \textit{atomicity} dan \textit{privacy preservation} menggunakan \textit{Zero-Knowledge Proofs} (ZKP).
+    \item Desain mekanisme konsensus hibrida adaptif yang mampu menyesuaikan parameter keamanan dan skalabilitas secara dinamis berdasarkan beban jaringan (\textit{network load}).
+\end{enumerate}
+
+\section*{Referensi}
+
+\begin{enumerate}
+    \item[[1]] S. Dong, K. Abbas, M. Li, and J. Kamruzzaman, ``Blockchain technology and application: an overview,'' \textit{PeerJ Computer Science}, vol. 9, p. e1705, 2023.
+    \item[[2]] H. Yuan, S. Fei, and Z. Yan, ``Technologies of blockchain interoperability: A survey,'' \textit{Digital Communications and Networks}, vol. 11, pp. 210--224, 2025.
+    \item[[3]] Z. Zhang, J. Wang, and J. Wang, ``A Review of Research on Blockchain Consensus Algorithms,'' \textit{Procedia Computer Science}, vol. 262, pp. 1449--1457, 2025.
+\end{enumerate}
+
+\end{document}

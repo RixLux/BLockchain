@@ -7,6 +7,9 @@ Panduan ini adalah versi lengkap yang mencakup pembuatan core blockchain hingga 
 
 ## 1. Persiapan Lingkungan (Linux)
 
+<details markdown="1">
+<summary>Click to see details</summary>
+
 ### 1.1 Instalasi Dependensi
 Pastikan Anda berada di direktori proyek dan jalankan perintah berikut untuk menginstal modul yang diperlukan:
 ```bash
@@ -29,7 +32,12 @@ Untuk mensimulasikan banyak komputer (node) dalam satu mesin Linux, tambahkan ko
 
 ---
 
+</details>
+
 ## 2. Core Blockchain Terdesentralisasi (`src/blockchain.js`)
+
+<details markdown="1">
+<summary>Click to see details</summary>
 
 File ini menangani logika utama rantai blok, pembuatan transaksi dengan ID unik, dan mekanisme *Proof of Work*.
 
@@ -112,7 +120,12 @@ module.exports = Blockchain;
 
 ---
 
+</details>
+
 ## 3. API & Sinkronisasi Jaringan (`src/api.js`)
+
+<details markdown="1">
+<summary>Click to see details</summary>
 
 File ini memungkinkan blockchain berkomunikasi antar node menggunakan Express.js.
 
@@ -224,7 +237,12 @@ app.listen(port, () => console.log(`Node running on port ${port}`));
 
 ---
 
+</details>
+
 ## 4. Simulasi Jaringan & Pengujian Postman
+
+<details markdown="1">
+<summary>Click to see details</summary>
 
 ### 4.1 Menjalankan Multi-Node
 Buka dua terminal Linux berbeda dan jalankan:
@@ -274,3 +292,6 @@ Buka dua terminal Linux berbeda dan jalankan:
 
 ### 4.3 Tips Linux
 Gunakan perintah `lsof -i :3001` untuk mengecek jika port masih terkunci, dan `kill -9 <PID>` untuk membebaskannya.
+
+</details>
+

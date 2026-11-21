@@ -21,15 +21,20 @@
     "node3": "nodemon --watch src -e js src/api.js 3003 http://localhost:3003",
     "node4": "nodemon --watch src -e js src/api.js 3004 http://localhost:3004",
     "node5": "nodemon --watch src -e js src/api.js 3005 http://localhost:3005",
+    "swagger-gen": "node swagger.js",
     "test": "node test/blockchain.js"
   },
   "dependencies": {
     "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
     "express": "^5.2.1",
     "nodemon": "^3.1.14",
     "request": "^2.88.2",
     "request-promise": "^4.2.6",
     "sha256": "^0.2.0",
     "uuid": "^14.0.0"
+  },
+  "devDependencies": {
+    "swagger-autogen": "^2.23.7"
   }
 }

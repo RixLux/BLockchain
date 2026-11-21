@@ -3,6 +3,10 @@
 Laporan ini merangkum seluruh langkah implementasi yang telah dilakukan untuk menyelesaikan Praktikum Blockchain, mulai dari perbaikan dasar hingga sistem jaringan terdesentralisasi.
 
 ## 1. Perbaikan Dokumentasi & Fondasi Dasar
+
+<details markdown="1">
+<summary>Click to see details</summary>
+
 *   **Pembaruan Panduan (`docs/Praktikum-Blockchain.md`)**: 
     *   Mengganti panduan pengujian dari Thunder Client ke **Postman**.
     *   Menambahkan tips manajemen port di Linux (`lsof` & `kill`).
@@ -11,7 +15,13 @@ Laporan ini merangkum seluruh langkah implementasi yang telah dilakukan untuk me
     *   Memastikan konsistensi penamaan variabel antara core logic dan API.
 *   **Penambahan Tes Manual**: Membuat file `test/blockchain.js` untuk memverifikasi algoritma *Proof of Work* dan hashing tanpa melalui jalur API.
 
+</details>
+
 ## 2. Implementasi Desentralisasi (Bab 2.5 PDF)
+
+<details markdown="1">
+<summary>Click to see details</summary>
+
 *   **Manajemen Dependensi**: 
     *   Menginstal modul `uuid` untuk identitas unik transaksi dan node.
     *   Menginstal `request` dan `request-promise` untuk komunikasi antar-node (P2P).
@@ -22,7 +32,13 @@ Laporan ini merangkum seluruh langkah implementasi yang telah dilakukan untuk me
     *   Implementasi `id` unik pada setiap transaksi menggunakan UUID.
     *   Memisahkan logika `makeNewTransaction` (pembuatan) dengan `addTransactionToPendingTransactions` (penyimpanan) untuk mendukung sinkronisasi jaringan.
 
+</details>
+
 ## 3. Pembangunan API Jaringan Terdesentralisasi (`src/api.js`)
+
+<details markdown="1">
+<summary>Click to see details</summary>
+
 *   **Dinamis Port**: Mengatur agar server berjalan di port sesuai argumen terminal (`process.argv[2]`).
 *   **Endpoint Jaringan**:
     *   `POST /register-and-broadcast-node`: Pintu masuk utama untuk node baru agar dikenal oleh seluruh jaringan.
@@ -33,7 +49,13 @@ Laporan ini merangkum seluruh langkah implementasi yang telah dilakukan untuk me
     *   `POST /add-block`: Validasi dan sinkronisasi blok hasil mining agar seluruh node memiliki salinan blockchain yang identik.
     *   `GET /mine (Updated)`: Ditambahkan logika untuk menyebarkan blok baru ke seluruh jaringan setelah penambangan berhasil.
 
+</details>
+
 ## 4. Hasil Verifikasi Akhir
+
+<details markdown="1">
+<summary>Click to see details</summary>
+
 Simulasi dilakukan dengan menjalankan 2 node di Linux (Port 3001 & 3002):  
 
 1.  **Konektivitas**: Node 1 dan Node 2 berhasil saling terhubung melalui endpoint registrasi.
@@ -43,4 +65,6 @@ Simulasi dilakukan dengan menjalankan 2 node di Linux (Port 3001 & 3002):
 
 ---
 **Status Proyek**: Selesai (Fungsional & Terdesentralisasi)
+
+</details>
 

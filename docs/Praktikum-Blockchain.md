@@ -6,6 +6,9 @@ Dokumen ini berisi panduan langkah-demi-langkah untuk membangun blockchain seder
 
 ## 1. Setup Environment
 
+<details markdown="1">
+<summary>Click to see details</summary>
+
 Sebelum memulai implementasi, kita perlu menyiapkan lingkungan pengembangan.
 
 ### 1.1 Instalasi Node.js (Metode NVM)
@@ -53,7 +56,12 @@ sudo snap install --classic code
 
 > **OR** you can just use your favorite IDE.
 
+</details>
+
 ## 2. Struktur Data Blockchain
+
+<details markdown="1">
+<summary>Click to see details</summary>
 
 ### 2.1 Menginstal Modul SHA256
 Kita membutuhkan algoritma hashing untuk mengamankan blok:
@@ -171,7 +179,12 @@ Jalankan di terminal:
 node test/blockchain.js
 ```
 
+</details>
+
 ## 3. Implementasi Blockchain API
+
+<details markdown="1">
+<summary>Click to see details</summary>
 
 ### 3.1 Instalasi Express & Nodemon
 ```bash
@@ -231,7 +244,12 @@ app.get('/mine', (req, res) => {
 app.listen(3000, () => console.log('Server listening on port 3000...'));
 ```
 
+</details>
+
 ## 4. Pengujian dengan Postman di Linux
+
+<details markdown="1">
+<summary>Click to see details</summary>
 
 ### 4.1 Menjalankan Server
 Jalankan perintah berikut di terminal:
@@ -272,6 +290,9 @@ npm start
 Jika muncul error `EADDRINUSE: address already in use :::3000`, artinya port 3000 masih dipakai proses lama. Gunakan perintah ini untuk mematikannya:
 
 ```bash
+
+</details>
+
 # Cari PID proses yang memakai port 3000
 lsof -i :3000
 

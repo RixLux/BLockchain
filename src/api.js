@@ -1,11 +1,13 @@
 const express = require('express');
 const app = express();
+const cors = require('cors');
 const { v4: uuidv4 } = require('uuid');
 const nodeAddr = uuidv4().split('-').join('');
 const reqPromise = require('request-promise');
 const Blockchain = require('./blockchain');
 const bitcoin = new Blockchain();
 
+app.use(cors());
 app.use(express.json());
 
 // 1. Get seluruh data blockchain
@@ -15,6 +17,16 @@ app.get('/blockchain', (req, res) => {
 
 // 2. Tambah transaksi lokal (tanpa broadcast)
 app.post('/transaction', (req, res) => {
+    /*  #swagger.summary = 'Add a local transaction'
+        #swagger.parameters['obj'] = {
+            in: 'body',
+            description: 'Transaction details',
+            schema: {
+                amount: 10,
+                sender: 'ADDRESS_SENDER',
+                recipient: 'ADDRESS_RECIPIENT'
+            }
+    } */
     const transaction = req.body;
     const blockIndex = bitcoin.addTransactionToPendingTransactions(transaction);
     res.json({ message: `Transaction will be added to block with index: ${blockIndex}` });
@@ -22,6 +34,16 @@ app.post('/transaction', (req, res) => {
 
 // 3. Tambah transaksi dan sebarkan ke jaringan (Broadcast)
 app.post('/transaction/broadcast', (req, res) => {
+    /*  #swagger.summary = 'Broadcast a new transaction'
+        #swagger.parameters['obj'] = {
+            in: 'body',
+            description: 'Transaction details to be broadcasted',
+            schema: {
+                amount: 50,
+                sender: 'SENDER_WALLET_ADDR',
+                recipient: 'RECIPIENT_WALLET_ADDR'
+            }
+    } */
     const transaction = bitcoin.makeNewTransaction(
         req.body.amount,
         req.body.sender,
@@ -111,6 +133,11 @@ app.post('/add-block', (req, res) => {
 
 // 6. Registrasi node dan sebarkan ke jaringan
 app.post('/register-and-broadcast-node', (req, res) => {
+    /*  #swagger.parameters['obj'] = {
+            in: 'body',
+            description: 'URL of the new node to be registered.',
+            schema: { nodeUrl: "http://localhost:3001" }
+    } */
     const nodeUrl = req.body.nodeUrl;
     if (bitcoin.networkNodes.indexOf(nodeUrl) === -1) {
         bitcoin.networkNodes.push(nodeUrl);
